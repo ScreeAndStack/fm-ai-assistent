@@ -450,6 +450,7 @@ public class FmAiAssistentTools {
             @ToolParam(required = false, description = "Extra player reputation above club reputation considered plausible. Defaults to 750.") Integer reputationMargin,
             @ToolParam(required = false, description = "Minimum time at current club. ISO-8601 period like P1Y or plain days like 365. Defaults to P1Y.") String minimumTimeAtCurrentClub,
             @ToolParam(required = false, description = "Minimum estimated willingness: high, medium or low. Defaults to low so eligible players are not silently discarded.") String minimumEstimatedWillingness,
+            @ToolParam(required = false, description = "Nationality exact filter, for example England. Matches the player's primary nationality only; a work permit may still be required.") String nationality,
             @ToolParam(required = false, description = "Transfer-listed filter. true=only listed, false=exclude listed.") Boolean transferListed,
             @ToolParam(required = false, description = "Loan-listed filter. true=only loan-listed, false=exclude loan-listed.") Boolean listedForLoan,
             @ToolParam(required = false, description = "Transfer-agreed filter. Defaults to false because agreed players are unavailable.") Boolean transferAgreed,
@@ -516,6 +517,9 @@ public class FmAiAssistentTools {
             if (maxWeeklySalary != null && value(player.getSalaryWeeklyRaw()) > maxWeeklySalary) {
                 continue;
             }
+            if (!blank(nationality) && !equalsIgnoreCase(player.getNationality(), nationality)) {
+                continue;
+            }
 
             ClubEntity sourceClub = clubsByName.get(normalize(player.getClub()));
             RecruitmentCaseEntity evidence = evidenceByPlayer.get(player.getUniqueId());
@@ -575,6 +579,7 @@ public class FmAiAssistentTools {
 
         Map<String, Object> criteria = new LinkedHashMap<>();
         putIfNotNull(criteria, "position", positionSpec == null ? null : positionSpec.code());
+        putIfNotNull(criteria, "nationality", blank(nationality) ? null : nationality);
         putIfNotNull(criteria, "minimum_position_score", positionSpec == null ? null : positionMinimum);
         putIfNotNull(criteria, "role", blank(roleName) ? null : roleName);
         putIfNotNull(criteria, "phase", blank(phase) ? null : phase);

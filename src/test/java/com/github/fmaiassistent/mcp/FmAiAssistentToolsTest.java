@@ -112,7 +112,7 @@ class FmAiAssistentToolsTest {
         assertThat(tools.getClubContext("Test FC", 10)).containsKey("club");
         org.assertj.core.api.Assertions.assertThatThrownBy(() -> tools.transferShortlist(
                 null, null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null, null))
+                null, null, null, null, null, null, null, null, null, null))
                 .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("unemployed");
     }
 
@@ -181,7 +181,7 @@ class FmAiAssistentToolsTest {
         Map<String, Object> result = tools.transferShortlist(
                 "Test FC", "DC", null, null, 15,
                 24, 120, 150, 10_000_000L, null,
-                null, null, "low", null, null, null, null, 8);
+                null, null, "low", null, null, null, null, null, 8);
 
         assertThat(result).containsKey("snapshot");
         @SuppressWarnings("unchecked")
